@@ -1,0 +1,15 @@
+path: ../data/det_v2
+train: images/train
+val: images/val
+test: images/test_noisy
+
+names:
+  0: GHS01
+  1: GHS02
+  2: GHS03
+  3: GHS04
+  4: GHS05
+  5: GHS06
+  6: GHS07
+  7: GHS08
+  8: GHS09

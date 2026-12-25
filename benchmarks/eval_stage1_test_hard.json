@@ -1,0 +1,565 @@
+{
+  "weights": "runs/stage1/yolo11s_p2_v1/weights/best.pt",
+  "test_images": 360,
+  "tiled_images": 71,
+  "avg_latency_ms_mps": 109.66,
+  "best_conf": 0.35,
+  "best_report": {
+    "conf": 0.35,
+    "overall": {
+      "tp": 622,
+      "fp": 100,
+      "fn": 139,
+      "precision": 0.8615,
+      "recall": 0.8173,
+      "f1": 0.8388
+    },
+    "per_class": {
+      "GHS01": {
+        "tp": 43,
+        "fp": 10,
+        "fn": 28,
+        "precision": 0.8113,
+        "recall": 0.6056,
+        "f1": 0.6935
+      },
+      "GHS02": {
+        "tp": 118,
+        "fp": 25,
+        "fn": 5,
+        "precision": 0.8252,
+        "recall": 0.9593,
+        "f1": 0.8872
+      },
+      "GHS03": {
+        "tp": 109,
+        "fp": 14,
+        "fn": 10,
+        "precision": 0.8862,
+        "recall": 0.916,
+        "f1": 0.9008
+      },
+      "GHS04": {
+        "tp": 73,
+        "fp": 6,
+        "fn": 8,
+        "precision": 0.9241,
+        "recall": 0.9012,
+        "f1": 0.9125
+      },
+      "GHS05": {
+        "tp": 48,
+        "fp": 6,
+        "fn": 25,
+        "precision": 0.8889,
+        "recall": 0.6575,
+        "f1": 0.7559
+      },
+      "GHS06": {
+        "tp": 62,
+        "fp": 20,
+        "fn": 12,
+        "precision": 0.7561,
+        "recall": 0.8378,
+        "f1": 0.7949
+      },
+      "GHS07": {
+        "tp": 64,
+        "fp": 3,
+        "fn": 21,
+        "precision": 0.9552,
+        "recall": 0.7529,
+        "f1": 0.8421
+      },
+      "GHS08": {
+        "tp": 51,
+        "fp": 3,
+        "fn": 10,
+        "precision": 0.9444,
+        "recall": 0.8361,
+        "f1": 0.887
+      },
+      "GHS09": {
+        "tp": 54,
+        "fp": 13,
+        "fn": 20,
+        "precision": 0.806,
+        "recall": 0.7297,
+        "f1": 0.766
+      }
+    },
+    "slices": {
+      "curved_edge": {
+        "hits": 159,
+        "total": 204,
+        "recall": 0.7794
+      },
+      "incomplete": {
+        "hits": 105,
+        "total": 144,
+        "recall": 0.7292
+      },
+      "standard": {
+        "hits": 358,
+        "total": 413,
+        "recall": 0.8668
+      },
+      "tall_merchant": {
+        "hits": 93,
+        "total": 115,
+        "recall": 0.8087
+      },
+      "tiny_<=36px": {
+        "hits": 188,
+        "total": 266,
+        "recall": 0.7068
+      }
+    },
+    "ghs02_03_confusion": {
+      "ghs02_as_03": 2,
+      "ghs03_as_02": 5
+    },
+    "hard_negatives": {
+      "empty_red_diamond": {
+        "fp": 11,
+        "total": 121,
+        "fpr": 0.0909
+      },
+      "mono_ghs": {
+        "fp": 0,
+        "total": 124,
+        "fpr": 0.0
+      },
+      "nonred_diamond": {
+        "fp": 0,
+        "total": 117,
+        "fpr": 0.0
+      },
+      "red_triangle_or_badge": {
+        "fp": 0,
+        "total": 137,
+        "fpr": 0.0
+      }
+    },
+    "other_background_fp": 7
+  },
+  "all_thresholds": [
+    {
+      "conf": 0.25,
+      "overall": {
+        "tp": 633,
+        "fp": 128,
+        "fn": 128,
+        "precision": 0.8318,
+        "recall": 0.8318,
+        "f1": 0.8318
+      },
+      "per_class": {
+        "GHS01": {
+          "tp": 47,
+          "fp": 17,
+          "fn": 24,
+          "precision": 0.7344,
+          "recall": 0.662,
+          "f1": 0.6963
+        },
+        "GHS02": {
+          "tp": 118,
+          "fp": 30,
+          "fn": 5,
+          "precision": 0.7973,
+          "recall": 0.9593,
+          "f1": 0.8708
+        },
+        "GHS03": {
+          "tp": 110,
+          "fp": 17,
+          "fn": 9,
+          "precision": 0.8661,
+          "recall": 0.9244,
+          "f1": 0.8943
+        },
+        "GHS04": {
+          "tp": 74,
+          "fp": 6,
+          "fn": 7,
+          "precision": 0.925,
+          "recall": 0.9136,
+          "f1": 0.9193
+        },
+        "GHS05": {
+          "tp": 49,
+          "fp": 6,
+          "fn": 24,
+          "precision": 0.8909,
+          "recall": 0.6712,
+          "f1": 0.7656
+        },
+        "GHS06": {
+          "tp": 64,
+          "fp": 24,
+          "fn": 10,
+          "precision": 0.7273,
+          "recall": 0.8649,
+          "f1": 0.7901
+        },
+        "GHS07": {
+          "tp": 65,
+          "fp": 5,
+          "fn": 20,
+          "precision": 0.9286,
+          "recall": 0.7647,
+          "f1": 0.8387
+        },
+        "GHS08": {
+          "tp": 51,
+          "fp": 3,
+          "fn": 10,
+          "precision": 0.9444,
+          "recall": 0.8361,
+          "f1": 0.887
+        },
+        "GHS09": {
+          "tp": 55,
+          "fp": 20,
+          "fn": 19,
+          "precision": 0.7333,
+          "recall": 0.7432,
+          "f1": 0.7383
+        }
+      },
+      "slices": {
+        "curved_edge": {
+          "hits": 163,
+          "total": 204,
+          "recall": 0.799
+        },
+        "incomplete": {
+          "hits": 107,
+          "total": 144,
+          "recall": 0.7431
+        },
+        "standard": {
+          "hits": 363,
+          "total": 413,
+          "recall": 0.8789
+        },
+        "tall_merchant": {
+          "hits": 95,
+          "total": 115,
+          "recall": 0.8261
+        },
+        "tiny_<=36px": {
+          "hits": 195,
+          "total": 266,
+          "recall": 0.7331
+        }
+      },
+      "ghs02_03_confusion": {
+        "ghs02_as_03": 2,
+        "ghs03_as_02": 5
+      },
+      "hard_negatives": {
+        "empty_red_diamond": {
+          "fp": 17,
+          "total": 121,
+          "fpr": 0.1405
+        },
+        "mono_ghs": {
+          "fp": 0,
+          "total": 124,
+          "fpr": 0.0
+        },
+        "nonred_diamond": {
+          "fp": 0,
+          "total": 117,
+          "fpr": 0.0
+        },
+        "red_triangle_or_badge": {
+          "fp": 0,
+          "total": 137,
+          "fpr": 0.0
+        }
+      },
+      "other_background_fp": 14
+    },
+    {
+      "conf": 0.35,
+      "overall": {
+        "tp": 622,
+        "fp": 100,
+        "fn": 139,
+        "precision": 0.8615,
+        "recall": 0.8173,
+        "f1": 0.8388
+      },
+      "per_class": {
+        "GHS01": {
+          "tp": 43,
+          "fp": 10,
+          "fn": 28,
+          "precision": 0.8113,
+          "recall": 0.6056,
+          "f1": 0.6935
+        },
+        "GHS02": {
+          "tp": 118,
+          "fp": 25,
+          "fn": 5,
+          "precision": 0.8252,
+          "recall": 0.9593,
+          "f1": 0.8872
+        },
+        "GHS03": {
+          "tp": 109,
+          "fp": 14,
+          "fn": 10,
+          "precision": 0.8862,
+          "recall": 0.916,
+          "f1": 0.9008
+        },
+        "GHS04": {
+          "tp": 73,
+          "fp": 6,
+          "fn": 8,
+          "precision": 0.9241,
+          "recall": 0.9012,
+          "f1": 0.9125
+        },
+        "GHS05": {
+          "tp": 48,
+          "fp": 6,
+          "fn": 25,
+          "precision": 0.8889,
+          "recall": 0.6575,
+          "f1": 0.7559
+        },
+        "GHS06": {
+          "tp": 62,
+          "fp": 20,
+          "fn": 12,
+          "precision": 0.7561,
+          "recall": 0.8378,
+          "f1": 0.7949
+        },
+        "GHS07": {
+          "tp": 64,
+          "fp": 3,
+          "fn": 21,
+          "precision": 0.9552,
+          "recall": 0.7529,
+          "f1": 0.8421
+        },
+        "GHS08": {
+          "tp": 51,
+          "fp": 3,
+          "fn": 10,
+          "precision": 0.9444,
+          "recall": 0.8361,
+          "f1": 0.887
+        },
+        "GHS09": {
+          "tp": 54,
+          "fp": 13,
+          "fn": 20,
+          "precision": 0.806,
+          "recall": 0.7297,
+          "f1": 0.766
+        }
+      },
+      "slices": {
+        "curved_edge": {
+          "hits": 159,
+          "total": 204,
+          "recall": 0.7794
+        },
+        "incomplete": {
+          "hits": 105,
+          "total": 144,
+          "recall": 0.7292
+        },
+        "standard": {
+          "hits": 358,
+          "total": 413,
+          "recall": 0.8668
+        },
+        "tall_merchant": {
+          "hits": 93,
+          "total": 115,
+          "recall": 0.8087
+        },
+        "tiny_<=36px": {
+          "hits": 188,
+          "total": 266,
+          "recall": 0.7068
+        }
+      },
+      "ghs02_03_confusion": {
+        "ghs02_as_03": 2,
+        "ghs03_as_02": 5
+      },
+      "hard_negatives": {
+        "empty_red_diamond": {
+          "fp": 11,
+          "total": 121,
+          "fpr": 0.0909
+        },
+        "mono_ghs": {
+          "fp": 0,
+          "total": 124,
+          "fpr": 0.0
+        },
+        "nonred_diamond": {
+          "fp": 0,
+          "total": 117,
+          "fpr": 0.0
+        },
+        "red_triangle_or_badge": {
+          "fp": 0,
+          "total": 137,
+          "fpr": 0.0
+        }
+      },
+      "other_background_fp": 7
+    },
+    {
+      "conf": 0.45,
+      "overall": {
+        "tp": 601,
+        "fp": 76,
+        "fn": 160,
+        "precision": 0.8877,
+        "recall": 0.7898,
+        "f1": 0.8359
+      },
+      "per_class": {
+        "GHS01": {
+          "tp": 41,
+          "fp": 6,
+          "fn": 30,
+          "precision": 0.8723,
+          "recall": 0.5775,
+          "f1": 0.6949
+        },
+        "GHS02": {
+          "tp": 118,
+          "fp": 20,
+          "fn": 5,
+          "precision": 0.8551,
+          "recall": 0.9593,
+          "f1": 0.9042
+        },
+        "GHS03": {
+          "tp": 105,
+          "fp": 11,
+          "fn": 14,
+          "precision": 0.9052,
+          "recall": 0.8824,
+          "f1": 0.8936
+        },
+        "GHS04": {
+          "tp": 71,
+          "fp": 4,
+          "fn": 10,
+          "precision": 0.9467,
+          "recall": 0.8765,
+          "f1": 0.9103
+        },
+        "GHS05": {
+          "tp": 42,
+          "fp": 5,
+          "fn": 31,
+          "precision": 0.8936,
+          "recall": 0.5753,
+          "f1": 0.7
+        },
+        "GHS06": {
+          "tp": 61,
+          "fp": 16,
+          "fn": 13,
+          "precision": 0.7922,
+          "recall": 0.8243,
+          "f1": 0.8079
+        },
+        "GHS07": {
+          "tp": 61,
+          "fp": 2,
+          "fn": 24,
+          "precision": 0.9683,
+          "recall": 0.7176,
+          "f1": 0.8243
+        },
+        "GHS08": {
+          "tp": 51,
+          "fp": 2,
+          "fn": 10,
+          "precision": 0.9623,
+          "recall": 0.8361,
+          "f1": 0.8947
+        },
+        "GHS09": {
+          "tp": 51,
+          "fp": 10,
+          "fn": 23,
+          "precision": 0.8361,
+          "recall": 0.6892,
+          "f1": 0.7556
+        }
+      },
+      "slices": {
+        "curved_edge": {
+          "hits": 151,
+          "total": 204,
+          "recall": 0.7402
+        },
+        "incomplete": {
+          "hits": 99,
+          "total": 144,
+          "recall": 0.6875
+        },
+        "standard": {
+          "hits": 351,
+          "total": 413,
+          "recall": 0.8499
+        },
+        "tall_merchant": {
+          "hits": 91,
+          "total": 115,
+          "recall": 0.7913
+        },
+        "tiny_<=36px": {
+          "hits": 175,
+          "total": 266,
+          "recall": 0.6579
+        }
+      },
+      "ghs02_03_confusion": {
+        "ghs02_as_03": 1,
+        "ghs03_as_02": 5
+      },
+      "hard_negatives": {
+        "empty_red_diamond": {
+          "fp": 4,
+          "total": 121,
+          "fpr": 0.0331
+        },
+        "mono_ghs": {
+          "fp": 0,
+          "total": 124,
+          "fpr": 0.0
+        },
+        "nonred_diamond": {
+          "fp": 0,
+          "total": 117,
+          "fpr": 0.0
+        },
+        "red_triangle_or_badge": {
+          "fp": 0,
+          "total": 137,
+          "fpr": 0.0
+        }
+      },
+      "other_background_fp": 5
+    }
+  ]
+}

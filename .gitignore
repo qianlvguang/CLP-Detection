@@ -1,0 +1,11 @@
+# Local datasets, raw training runs & previews (may contain third-party backgrounds)
+data/
+runs/
+outputs/
+backgrounds/
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
