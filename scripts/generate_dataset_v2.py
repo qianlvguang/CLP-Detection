@@ -505,8 +505,10 @@ def generate_one_v2(args: tuple) -> dict:
 
         if not is_distractor:
             roi = canvas[by0:by1, bx0:bx1]
-            red_px = int(np.sum((roi[:, :, 2] > 140) & (roi[:, :, 2].astype(np.int16) - roi[:, :, 1].astype(np.int16) > 50)))
-            if vis_ratio < 0.55 or min(bw, bh) < 14 or red_px < 12:
+            r16 = roi[:, :, 2].astype(np.int16)
+            gb_max = np.maximum(roi[:, :, 1], roi[:, :, 0]).astype(np.int16)
+            red_px = int(np.sum((r16 >= 55) & (r16 - gb_max >= 20)))
+            if vis_ratio < 0.55 or min(bw, bh) < 12 or red_px < 12:
                 canvas[y0:y1, x0:x1] = backup
                 return False
             occupied.append((bx0, by0, bx1, by1))

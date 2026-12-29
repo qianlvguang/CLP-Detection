@@ -94,11 +94,9 @@ def make_mono_ghs(icon_bgra: np.ndarray, rng: random.Random) -> np.ndarray:
     red_mask = (r > 130) & (r - g > 60) & (r - b > 60)
     ink = rng.randint(15, 75)
     gray[red_mask] = ink
-    tint = rng.randint(-8, 8)
-    g16 = gray.astype(np.int16)
-    out[:, :, 0] = np.clip(g16 + tint, 0, 255).astype(np.uint8)
-    out[:, :, 1] = np.clip(g16, 0, 255).astype(np.uint8)
-    out[:, :, 2] = np.clip(g16 - tint, 0, 255).astype(np.uint8)
+    out[:, :, 0] = gray
+    out[:, :, 1] = gray
+    out[:, :, 2] = gray
     return out
 
 

@@ -247,8 +247,7 @@ def _draw_table_with_red_x(canvas: np.ndarray, x0: int, y0: int, tw: int, th: in
                 arm = max(2, min(cw_cell, rh) // 5)
                 cv2.line(canvas, (cx - arm, cy - arm), (cx + arm, cy + arm), red, 1, cv2.LINE_AA)
                 cv2.line(canvas, (cx - arm, cy + arm), (cx + arm, cy - arm), red, 1, cv2.LINE_AA)
-                if rng.random() < 0.35:
-                    distractors.append({"type": "table_red_x", "bbox_xyxy": [cx - arm - 2, cy - arm - 2, cx + arm + 2, cy + arm + 2]})
+                distractors.append({"type": "table_red_x", "bbox_xyxy": [cx - arm - 2, cy - arm - 2, cx + arm + 2, cy + arm + 2]})
             else:
                 arm = max(2, min(cw_cell, rh) // 5)
                 cv2.line(canvas, (cx - arm, cy), (cx - 1, cy + arm), green, 1, cv2.LINE_AA)
@@ -475,7 +474,10 @@ def generate_sds_page(idx: int, split: str, seed: int, out_img_dir: str, out_lbl
                         "mode": "sds_report",
                         "vis_ratio": 1.0,
                     })
-        cv2.putText(canvas, "Signal word:  Danger", (margin + 10, min(cur_y + box_h - 10, iy0 + sz + 22)), cv2.FONT_HERSHEY_SIMPLEX, max(0.24, cw / 1320.0), (25, 25, 28), 1, cv2.LINE_AA)
+        max_row = (len(cls_list) - 1) // max(1, cols) if cls_list else 0
+        text_y = iy0 + (max_row + 1) * (sz + gap) + 14
+        if text_y <= cur_y + box_h - 6:
+            cv2.putText(canvas, "Signal word:  Danger", (margin + 10, text_y), cv2.FONT_HERSHEY_SIMPLEX, max(0.24, cw / 1320.0), (25, 25, 28), 1, cv2.LINE_AA)
         cur_y += box_h + max(12, int(ch * 0.024))
 
     # Add compliance table with red X's on all negative pages and ~60% of positive pages

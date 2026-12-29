@@ -188,6 +188,13 @@ def save_vis_gallery(records: list[dict], all_preds: list[list[dict]], img_dir: 
     cv2.imwrite(str(out_path), grid, [cv2.IMWRITE_JPEG_QUALITY, 90])
 
 
+def _rel_path(p: Path) -> str:
+    try:
+        return str(p.resolve().relative_to(PROJECT_ROOT))
+    except ValueError:
+        return p.name
+
+
 def main() -> None:
     import argparse
 
@@ -197,6 +204,7 @@ def main() -> None:
     ap.add_argument("--img-dir", default=str(PROJECT_ROOT / "data" / "det" / "images" / "test_hard"))
     ap.add_argument("--out-json", default=str(PROJECT_ROOT / "outputs" / "eval_stage1_test_hard.json"))
     ap.add_argument("--out-vis", default=str(PROJECT_ROOT / "outputs" / "stage1_test_hard_vis.jpg"))
+    ap.add_argument("--no-tile", action="store_true", help="Disable SAHI tiling (exact single-pass 640x640)")
     args = ap.parse_args()
 
     weights = Path(args.weights)
@@ -204,7 +212,8 @@ def main() -> None:
     img_dir = Path(args.img_dir)
     records = json.loads(meta_path.read_text())
 
-    det = CLPSingleStageDetector(weights, conf=0.20, iou=0.45, imgsz=640, tile_threshold=1280, tile_size=640, tile_overlap=0.20)
+    tile_thr = 999999 if args.no_tile else 1280
+    det = CLPSingleStageDetector(weights, conf=0.05, iou=0.45, imgsz=640, tile_threshold=tile_thr, tile_size=640, tile_overlap=0.20)
     # Warmup
     dummy = np.zeros((640, 640, 3), dtype=np.uint8)
     det.predict(dummy)
@@ -214,25 +223,47 @@ def main() -> None:
     n_tiled = 0
     for rec in records:
         im = cv2.imread(str(img_dir / rec["image"]))
-        preds, tiled = det.predict(im, conf_override=0.20)
+        preds, tiled = det.predict(im, conf_override=0.05)
         if tiled:
             n_tiled += 1
         all_preds.append(preds)
     elapsed = time.time() - t0
     avg_ms = elapsed / max(1, len(records)) * 1000.0
 
-    reports = [evaluate_threshold(records, all_preds, thr) for thr in (0.25, 0.35, 0.45)]
-    best = max(reports, key=lambda r: r["overall"]["f1"])
+    curve_thrs = [round(0.05 + 0.02 * i, 2) for i in range(46)]
+    f1_curve = []
+    for t in curve_thrs:
+        ov = evaluate_threshold(records, all_preds, t)["overall"]
+        f1_curve.append({"conf": t, **ov})
+
+    peak_pt = max(f1_curve, key=lambda x: (x["f1"], x["precision"]))
+    plateau_pts = [p for p in f1_curve if p["f1"] >= peak_pt["f1"] - 0.01]
+    plateau_min = plateau_pts[0]["conf"]
+    plateau_max = plateau_pts[-1]["conf"]
+    peak_summary = {
+        "conf": peak_pt["conf"],
+        "f1": peak_pt["f1"],
+        "precision": peak_pt["precision"],
+        "recall": peak_pt["recall"],
+        "plateau_min_conf": plateau_min,
+        "plateau_max_conf": plateau_max,
+        "plateau_width": round(plateau_max - plateau_min, 2),
+    }
+
+    best = evaluate_threshold(records, all_preds, peak_pt["conf"])
+    reports = [evaluate_threshold(records, all_preds, thr) for thr in (0.25, 0.35, 0.45, 0.55, 0.70)]
 
     summary = {
-        "weights": str(weights),
-        "meta": str(meta_path),
+        "weights": _rel_path(weights),
+        "meta": _rel_path(meta_path),
         "test_images": len(records),
         "tiled_images": n_tiled,
         "avg_latency_ms_mps": round(avg_ms, 2),
+        "peak_f1": peak_summary,
         "best_conf": best["conf"],
         "best_report": best,
         "all_thresholds": reports,
+        "f1_curve": f1_curve,
     }
     out_json = Path(args.out_json)
     out_json.parent.mkdir(parents=True, exist_ok=True)
@@ -241,7 +272,10 @@ def main() -> None:
     save_vis_gallery(records, all_preds, img_dir, best["conf"], out_vis)
 
     print(f"Evaluated {weights.parent.parent.name} on {meta_path.name}: {len(records)} images ({n_tiled} SAHI-tiled), avg latency: {avg_ms:.1f} ms/img (MPS)")
-    print(f"Best operating point: conf={best['conf']} | {json.dumps(best['overall'])}")
+    print(
+        f"Peak F1: conf={peak_summary['conf']} F1={peak_summary['f1']} P={peak_summary['precision']} R={peak_summary['recall']} "
+        f"| ±0.01 plateau=[{plateau_min}, {plateau_max}] (width={peak_summary['plateau_width']})"
+    )
     print("Slices:", json.dumps(best["slices"], indent=2))
     print("GHS02/03 confusion:", json.dumps(best["ghs02_03_confusion"]))
     print("Hard-negative FPR:", json.dumps(best["hard_negatives"], indent=2))

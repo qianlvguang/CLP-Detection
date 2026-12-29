@@ -36,7 +36,15 @@ def main() -> None:
     ap.add_argument("--degrees", type=float, default=18.0)
     ap.add_argument("--scale", type=float, default=0.55)
     ap.add_argument("--mosaic", type=float, default=0.75)
+    ap.add_argument("--close-mosaic", type=int, default=4)
     ap.add_argument("--erasing", type=float, default=0.18)
+    ap.add_argument("--cls", type=float, default=0.5)
+    ap.add_argument("--warmup-epochs", type=float, default=1.5)
+    ap.add_argument("--warmup-bias-lr", type=float, default=None)
+    ap.add_argument("--hsv-h", type=float, default=0.01)
+    ap.add_argument("--hsv-s", type=float, default=0.40)
+    ap.add_argument("--hsv-v", type=float, default=0.45)
+    ap.add_argument("--patience", type=int, default=12)
     ap.add_argument("--name", default=RUN_NAME)
     args = ap.parse_args()
 
@@ -72,21 +80,27 @@ def main() -> None:
                 project=str(OUT_PROJECT),
                 name=args.name,
                 exist_ok=True,
-                patience=10,
+                patience=args.patience,
+                warmup_epochs=args.warmup_epochs,
                 # CLP-specific augmentations: NO flip, tight Hue, moderate occlusion erasing
                 fliplr=0.0,
                 flipud=0.0,
-                hsv_h=0.01,
-                hsv_s=0.40,
-                hsv_v=0.45,
+                hsv_h=args.hsv_h,
+                hsv_s=args.hsv_s,
+                hsv_v=args.hsv_v,
                 degrees=args.degrees,
                 scale=args.scale,
                 mosaic=args.mosaic,
-                close_mosaic=4,
+                close_mosaic=args.close_mosaic,
                 erasing=args.erasing,
+                cls=args.cls,
                 plots=True,
                 verbose=True,
             )
+            if args.warmup_bias_lr is not None:
+                train_kwargs["warmup_bias_lr"] = args.warmup_bias_lr
+            elif args.lr0 is not None:
+                train_kwargs["warmup_bias_lr"] = args.lr0
             if args.lr0 is not None:
                 train_kwargs["optimizer"] = "AdamW"
                 train_kwargs["lr0"] = args.lr0

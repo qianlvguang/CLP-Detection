@@ -7,9 +7,9 @@ Lightweight single-stage object detector for **CLP (GHS01–09) red-bordered dia
 - **Strict red-diamond-only policy**: rejects monochrome/black GHS diamonds, non-red ADR/GHS diamonds (yellow/green/blue/orange), empty/text red diamonds, red warning triangles, prohibition circles, and promo stickers.
 - **Small-object P2 architecture** ([configs/yolo11s-p2.yaml](configs/yolo11s-p2.yaml)): keeps the YOLO11s backbone (`297/493` pretrained items transferred) and replaces `P5/32` with a high-resolution `P2/4` head (strides `[4, 8, 16]`, **7.08M params / 26.7 GFLOPs**). At `640×640`, the `P2` grid is `160×160` (equivalent density to `P3` at `1280×1280`).
 - **Curved-edge & incomplete robustness**: 3D cylindrical limb projection (`38°–66°` azimuth), flexible-pouch wrinkle warps, edge truncation, sticker/glare/scratch occlusions with strict visible-mask tight bounding boxes (`visible_ratio >= 0.55`).
-- **Sanitized release weight**: `weights/yolo11s_p2_clp_v2.pt` (local paths and git metadata stripped).
+- **Sanitized release weights**: `weights/yolo11s_p2_clp_v2.pt`, `weights/yolo11s_p2_clp_v3.pt`, `weights/yolo11s_p2_clp_v4.pt`, **`weights/yolo11s_p2_clp_v5.pt`** (local paths and git metadata stripped).
 
-## Synthetic Data Construction (`scripts/generate_dataset_v2.py`)
+## Synthetic Data Construction (`scripts/generate_dataset_v2.py` – `v5.py`)
 1. **Official UNECE/Wikimedia pictograms**: `scripts/download_assets.py` downloads and validates the 9 standard RGBA pictograms (`assets/ghs/GHS01.png`–`GHS09.png`).
 2. **Environment archetypes**: cluttered multi-patch shelf/table collages, colored & red-accented chemical label panels (with H/P codes & barcodes), real product photos, merchant detail pages (with banners, watermarks, and tall aspect ratios), and pure hard-negative scenes.
 3. **Heavy camera & compression noise**: ISO Gaussian + Poisson noise, YCrCb chroma noise, directional motion blur, uneven shadow/flash/vignette gradients, mild white-balance shift, 1px chromatic aberration, dust/scratches, and low-quality / double JPEG re-encoding (`Q=28..80`).
@@ -39,6 +39,19 @@ Evaluated with automatic SAHI tiling (`>1280px` or aspect ratio `>1.8`, `640×64
 | `red_medical_cross` FPR (160) | 0.0% | **0.0%** |
 | `nfpa_diamond` / `red_chart_marker` / `empty_red_diamond` / `mono_ghs` FPR | 0.0% | **0.0%** |
 | Other background FP (watermarks/red lines) | 343 FP | **17 FP** |
+
+### 3. `v3` vs `v4` vs `v5` F1–Confidence Curve Vertex Benchmark (SAHI `640×640`, `conf` sweep `0.05..0.95`)
+| Benchmark | `v3` Peak F1 @ `conf*` | `v4` Peak F1 @ `conf*` | **`v5` Peak F1 @ `conf*`** | **`v5` `±0.01` Plateau** | `v5` @ `0.70` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `test_real_style` (240) | 0.6289 @ `0.27` | 0.9332 @ `0.57` | **0.9653 @ `0.63`** | `[0.51, 0.77]` | **0.9613** |
+| `test_hard` (360) | 0.9404 @ `0.43` | 0.9558 @ `0.47` | **0.9602 @ `0.51`** | `[0.33, 0.77]` | **0.9569** |
+| `test_noisy` (360) | 0.9284 @ `0.37` | 0.9430 @ `0.61` | **0.9497 @ `0.53`** | `[0.29, 0.69]` | **0.9401** |
+| `test_sds` (240) | 0.9819 @ `0.69` | 0.9774 @ `0.89` | **0.9880 @ `0.89`** | `[0.77, 0.93]` | **0.9609** |
+| `test_v5_stress` (240) | — | 0.9333 @ `0.59` | **0.9689 @ `0.67`** | `[0.45, 0.83]` | **0.9663** |
+| **4-Domain Macro-F1** | 0.8626 @ `0.47` | 0.9374 @ `0.73` | **0.9560 @ `0.75`** | `[0.51, 0.83]` | — |
+| **4-Domain Pooled Micro-F1** | 0.8804 @ `0.49` | 0.9387 @ `0.63` | **0.9540 @ `0.69`** | — | — |
+
+On `test_v5_stress`, `v5` lifted `deg45_zone` recall from `0.0%` to `100.0%`, `large_zoomed` from `65.3%` to `91.8%`, `cmyk_dull_red` from `83.3%` to `100.0%`, `rot90_270` from `85.1%` to `91.0%`, and kept `0.0%` FPR across `sec14_*`, `un3480_rect`, `eu_dsd_orange_square`, `blacked_out_red_diamond`, `red_flame_prohibition`, `red_square_or_inset`, `handwritten_red_pen`, and `table_red_x` (1,195 cells).
 
 ## Quickstart
 ```bash
