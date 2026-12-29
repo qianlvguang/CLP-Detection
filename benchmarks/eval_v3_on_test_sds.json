@@ -1,0 +1,606 @@
+{
+  "weights": "runs/stage1/yolo11s_p2_v3/weights/best.pt",
+  "meta": "data/det_v3/test_sds_meta.json",
+  "test_images": 240,
+  "tiled_images": 87,
+  "avg_latency_ms_mps": 50.79,
+  "best_conf": 0.45,
+  "best_report": {
+    "conf": 0.45,
+    "overall": {
+      "tp": 327,
+      "fp": 20,
+      "fn": 7,
+      "precision": 0.9424,
+      "recall": 0.979,
+      "f1": 0.9604
+    },
+    "per_class": {
+      "GHS01": {
+        "tp": 36,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.9231,
+        "recall": 1.0,
+        "f1": 0.96
+      },
+      "GHS02": {
+        "tp": 66,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9851,
+        "recall": 1.0,
+        "f1": 0.9925
+      },
+      "GHS03": {
+        "tp": 45,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9783,
+        "recall": 1.0,
+        "f1": 0.989
+      },
+      "GHS04": {
+        "tp": 24,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.9231,
+        "recall": 0.8889,
+        "f1": 0.9057
+      },
+      "GHS05": {
+        "tp": 39,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.975,
+        "f1": 0.9873
+      },
+      "GHS06": {
+        "tp": 25,
+        "fp": 9,
+        "fn": 0,
+        "precision": 0.7353,
+        "recall": 1.0,
+        "f1": 0.8475
+      },
+      "GHS07": {
+        "tp": 36,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.973,
+        "recall": 0.9231,
+        "f1": 0.9474
+      },
+      "GHS08": {
+        "tp": 22,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.9167,
+        "recall": 1.0,
+        "f1": 0.9565
+      },
+      "GHS09": {
+        "tp": 34,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9714,
+        "recall": 1.0,
+        "f1": 0.9855
+      }
+    },
+    "slices": {
+      "sds_report": {
+        "hits": 327,
+        "total": 334,
+        "recall": 0.979
+      },
+      "tiny_<=36px": {
+        "hits": 44,
+        "total": 45,
+        "recall": 0.9778
+      }
+    },
+    "ghs02_03_confusion": {
+      "ghs02_as_03": 0,
+      "ghs03_as_02": 0
+    },
+    "hard_negatives": {
+      "adr_red_transport": {
+        "fp": 0,
+        "total": 60,
+        "fpr": 0.0
+      },
+      "edge_paging_stamp": {
+        "fp": 0,
+        "total": 183,
+        "fpr": 0.0
+      },
+      "empty_red_diamond": {
+        "fp": 0,
+        "total": 70,
+        "fpr": 0.0
+      },
+      "mono_ghs": {
+        "fp": 0,
+        "total": 57,
+        "fpr": 0.0
+      },
+      "nfpa_diamond": {
+        "fp": 0,
+        "total": 71,
+        "fpr": 0.0
+      },
+      "red_chart_marker": {
+        "fp": 0,
+        "total": 58,
+        "fpr": 0.0
+      },
+      "red_medical_cross": {
+        "fp": 0,
+        "total": 160,
+        "fpr": 0.0
+      },
+      "red_official_stamp": {
+        "fp": 0,
+        "total": 121,
+        "fpr": 0.0
+      },
+      "table_red_x": {
+        "fp": 0,
+        "total": 1157,
+        "fpr": 0.0
+      }
+    },
+    "other_background_fp": 17
+  },
+  "all_thresholds": [
+    {
+      "conf": 0.25,
+      "overall": {
+        "tp": 329,
+        "fp": 69,
+        "fn": 5,
+        "precision": 0.8266,
+        "recall": 0.985,
+        "f1": 0.8989
+      },
+      "per_class": {
+        "GHS01": {
+          "tp": 36,
+          "fp": 17,
+          "fn": 0,
+          "precision": 0.6792,
+          "recall": 1.0,
+          "f1": 0.809
+        },
+        "GHS02": {
+          "tp": 66,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9851,
+          "recall": 1.0,
+          "f1": 0.9925
+        },
+        "GHS03": {
+          "tp": 45,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.9677
+        },
+        "GHS04": {
+          "tp": 24,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.9231,
+          "recall": 0.8889,
+          "f1": 0.9057
+        },
+        "GHS05": {
+          "tp": 39,
+          "fp": 6,
+          "fn": 1,
+          "precision": 0.8667,
+          "recall": 0.975,
+          "f1": 0.9176
+        },
+        "GHS06": {
+          "tp": 25,
+          "fp": 33,
+          "fn": 0,
+          "precision": 0.431,
+          "recall": 1.0,
+          "f1": 0.6024
+        },
+        "GHS07": {
+          "tp": 38,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.95,
+          "recall": 0.9744,
+          "f1": 0.962
+        },
+        "GHS08": {
+          "tp": 22,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.88,
+          "recall": 1.0,
+          "f1": 0.9362
+        },
+        "GHS09": {
+          "tp": 34,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9444,
+          "recall": 1.0,
+          "f1": 0.9714
+        }
+      },
+      "slices": {
+        "sds_report": {
+          "hits": 329,
+          "total": 334,
+          "recall": 0.985
+        },
+        "tiny_<=36px": {
+          "hits": 44,
+          "total": 45,
+          "recall": 0.9778
+        }
+      },
+      "ghs02_03_confusion": {
+        "ghs02_as_03": 0,
+        "ghs03_as_02": 0
+      },
+      "hard_negatives": {
+        "adr_red_transport": {
+          "fp": 0,
+          "total": 60,
+          "fpr": 0.0
+        },
+        "edge_paging_stamp": {
+          "fp": 0,
+          "total": 183,
+          "fpr": 0.0
+        },
+        "empty_red_diamond": {
+          "fp": 3,
+          "total": 70,
+          "fpr": 0.0429
+        },
+        "mono_ghs": {
+          "fp": 0,
+          "total": 57,
+          "fpr": 0.0
+        },
+        "nfpa_diamond": {
+          "fp": 0,
+          "total": 71,
+          "fpr": 0.0
+        },
+        "red_chart_marker": {
+          "fp": 0,
+          "total": 58,
+          "fpr": 0.0
+        },
+        "red_medical_cross": {
+          "fp": 0,
+          "total": 160,
+          "fpr": 0.0
+        },
+        "red_official_stamp": {
+          "fp": 0,
+          "total": 121,
+          "fpr": 0.0
+        },
+        "table_red_x": {
+          "fp": 0,
+          "total": 1157,
+          "fpr": 0.0
+        }
+      },
+      "other_background_fp": 61
+    },
+    {
+      "conf": 0.35,
+      "overall": {
+        "tp": 328,
+        "fp": 34,
+        "fn": 6,
+        "precision": 0.9061,
+        "recall": 0.982,
+        "f1": 0.9425
+      },
+      "per_class": {
+        "GHS01": {
+          "tp": 36,
+          "fp": 8,
+          "fn": 0,
+          "precision": 0.8182,
+          "recall": 1.0,
+          "f1": 0.9
+        },
+        "GHS02": {
+          "tp": 66,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9851,
+          "recall": 1.0,
+          "f1": 0.9925
+        },
+        "GHS03": {
+          "tp": 45,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9783,
+          "recall": 1.0,
+          "f1": 0.989
+        },
+        "GHS04": {
+          "tp": 24,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.9231,
+          "recall": 0.8889,
+          "f1": 0.9057
+        },
+        "GHS05": {
+          "tp": 39,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.975,
+          "recall": 0.975,
+          "f1": 0.975
+        },
+        "GHS06": {
+          "tp": 25,
+          "fp": 15,
+          "fn": 0,
+          "precision": 0.625,
+          "recall": 1.0,
+          "f1": 0.7692
+        },
+        "GHS07": {
+          "tp": 37,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.9487,
+          "recall": 0.9487,
+          "f1": 0.9487
+        },
+        "GHS08": {
+          "tp": 22,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9167,
+          "recall": 1.0,
+          "f1": 0.9565
+        },
+        "GHS09": {
+          "tp": 34,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9444,
+          "recall": 1.0,
+          "f1": 0.9714
+        }
+      },
+      "slices": {
+        "sds_report": {
+          "hits": 328,
+          "total": 334,
+          "recall": 0.982
+        },
+        "tiny_<=36px": {
+          "hits": 44,
+          "total": 45,
+          "recall": 0.9778
+        }
+      },
+      "ghs02_03_confusion": {
+        "ghs02_as_03": 0,
+        "ghs03_as_02": 0
+      },
+      "hard_negatives": {
+        "adr_red_transport": {
+          "fp": 0,
+          "total": 60,
+          "fpr": 0.0
+        },
+        "edge_paging_stamp": {
+          "fp": 0,
+          "total": 183,
+          "fpr": 0.0
+        },
+        "empty_red_diamond": {
+          "fp": 2,
+          "total": 70,
+          "fpr": 0.0286
+        },
+        "mono_ghs": {
+          "fp": 0,
+          "total": 57,
+          "fpr": 0.0
+        },
+        "nfpa_diamond": {
+          "fp": 0,
+          "total": 71,
+          "fpr": 0.0
+        },
+        "red_chart_marker": {
+          "fp": 0,
+          "total": 58,
+          "fpr": 0.0
+        },
+        "red_medical_cross": {
+          "fp": 0,
+          "total": 160,
+          "fpr": 0.0
+        },
+        "red_official_stamp": {
+          "fp": 0,
+          "total": 121,
+          "fpr": 0.0
+        },
+        "table_red_x": {
+          "fp": 0,
+          "total": 1157,
+          "fpr": 0.0
+        }
+      },
+      "other_background_fp": 28
+    },
+    {
+      "conf": 0.45,
+      "overall": {
+        "tp": 327,
+        "fp": 20,
+        "fn": 7,
+        "precision": 0.9424,
+        "recall": 0.979,
+        "f1": 0.9604
+      },
+      "per_class": {
+        "GHS01": {
+          "tp": 36,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.9231,
+          "recall": 1.0,
+          "f1": 0.96
+        },
+        "GHS02": {
+          "tp": 66,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9851,
+          "recall": 1.0,
+          "f1": 0.9925
+        },
+        "GHS03": {
+          "tp": 45,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9783,
+          "recall": 1.0,
+          "f1": 0.989
+        },
+        "GHS04": {
+          "tp": 24,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.9231,
+          "recall": 0.8889,
+          "f1": 0.9057
+        },
+        "GHS05": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.975,
+          "f1": 0.9873
+        },
+        "GHS06": {
+          "tp": 25,
+          "fp": 9,
+          "fn": 0,
+          "precision": 0.7353,
+          "recall": 1.0,
+          "f1": 0.8475
+        },
+        "GHS07": {
+          "tp": 36,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.973,
+          "recall": 0.9231,
+          "f1": 0.9474
+        },
+        "GHS08": {
+          "tp": 22,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9167,
+          "recall": 1.0,
+          "f1": 0.9565
+        },
+        "GHS09": {
+          "tp": 34,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9714,
+          "recall": 1.0,
+          "f1": 0.9855
+        }
+      },
+      "slices": {
+        "sds_report": {
+          "hits": 327,
+          "total": 334,
+          "recall": 0.979
+        },
+        "tiny_<=36px": {
+          "hits": 44,
+          "total": 45,
+          "recall": 0.9778
+        }
+      },
+      "ghs02_03_confusion": {
+        "ghs02_as_03": 0,
+        "ghs03_as_02": 0
+      },
+      "hard_negatives": {
+        "adr_red_transport": {
+          "fp": 0,
+          "total": 60,
+          "fpr": 0.0
+        },
+        "edge_paging_stamp": {
+          "fp": 0,
+          "total": 183,
+          "fpr": 0.0
+        },
+        "empty_red_diamond": {
+          "fp": 0,
+          "total": 70,
+          "fpr": 0.0
+        },
+        "mono_ghs": {
+          "fp": 0,
+          "total": 57,
+          "fpr": 0.0
+        },
+        "nfpa_diamond": {
+          "fp": 0,
+          "total": 71,
+          "fpr": 0.0
+        },
+        "red_chart_marker": {
+          "fp": 0,
+          "total": 58,
+          "fpr": 0.0
+        },
+        "red_medical_cross": {
+          "fp": 0,
+          "total": 160,
+          "fpr": 0.0
+        },
+        "red_official_stamp": {
+          "fp": 0,
+          "total": 121,
+          "fpr": 0.0
+        },
+        "table_red_x": {
+          "fp": 0,
+          "total": 1157,
+          "fpr": 0.0
+        }
+      },
+      "other_background_fp": 17
+    }
+  ]
+}

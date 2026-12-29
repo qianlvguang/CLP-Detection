@@ -15,35 +15,44 @@ Lightweight single-stage object detector for **CLP (GHS01–09) red-bordered dia
 3. **Heavy camera & compression noise**: ISO Gaussian + Poisson noise, YCrCb chroma noise, directional motion blur, uneven shadow/flash/vignette gradients, mild white-balance shift, 1px chromatic aberration, dust/scratches, and low-quality / double JPEG re-encoding (`Q=28..80`).
 4. **CLP-specific training hygiene**: `fliplr=0.0`, `flipud=0.0` (asymmetric symbols), tight hue jitter `hsv_h=0.01` (preserves red-diamond constraint), `erasing=0.18` (partial occlusion robustness).
 
-## Benchmark Results (360 unseen-background images per set)
+## Benchmark Results (unseen backgrounds & held-out SDS reports)
 Evaluated with automatic SAHI tiling (`>1280px` or aspect ratio `>1.8`, `640×640` tiles, 20% overlap) and cross-class high-IoU duplicate suppression. Full sanitized JSON reports are in `benchmarks/`.
 
-| Metric | `v1` on `test_hard` | **`v2` on `test_hard`** | `v1` on `test_noisy` | **`v2` on `test_noisy`** |
-| :--- | :---: | :---: | :---: | :---: |
-| **Precision / Recall / F1** | 0.862 / 0.817 / 0.839 | **0.964 / 0.915 / 0.939** | 0.814 / 0.732 / 0.771 | **0.930 / 0.896 / 0.912** |
-| `curved_edge` Recall | 77.9% | **93.6%** | 73.0% | **90.5%** |
-| `incomplete` Recall | 72.9% | **85.4%** | 62.4% | **82.9%** |
-| `tiny_<=36px` Recall | 70.7% | **84.2%** | 55.3% | **77.8%** |
-| `tall_merchant` (SAHI) Recall | 80.9% | **90.4%** | 64.3% | **82.5%** |
-| `GHS02 ↔ GHS03` Confusion | 7 | **0** | 9 | **3** |
-| `mono_ghs` FPR | 0.0% | **0.0%** | 0.0% | **0.0%** |
-| `nonred_diamond` FPR | 0.0% | **0.0%** | 0.7% | **0.7%** |
-| `red_triangle_or_badge` FPR | 0.0% | **0.0%** | 1.6% | **0.0%** |
-| `empty_red_diamond` FPR | 9.1% | **2.5%** | 9.1% | **4.3%** |
+### 1. Real-Shot & Heavy-Noise Packaging Benchmarks (360 images each)
+| Metric | `v1` on `test_hard` | `v2` on `test_hard` | **`v3` on `test_hard`** | `v1` on `test_noisy` | `v2` on `test_noisy` | **`v3` on `test_noisy`** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Precision / Recall / F1** | 0.862 / 0.817 / 0.839 | 0.964 / 0.915 / 0.939 | **0.938 / 0.938 / 0.938** | 0.814 / 0.732 / 0.771 | 0.930 / 0.896 / 0.912 | **0.920 / 0.936 / 0.928** |
+| `curved_edge` Recall | 77.9% | 93.6% | **94.6%** | 73.0% | 90.5% | **94.3%** |
+| `incomplete` Recall | 72.9% | 85.4% | **88.9%** | 62.4% | 82.9% | **87.1%** |
+| `tiny_<=36px` Recall | 70.7% | 84.2% | **87.2%** | 55.3% | 77.8% | **85.2%** |
+| `tall_merchant` (SAHI) Recall | 80.9% | 90.4% | **93.0%** | 64.3% | 82.5% | **90.5%** |
+| `GHS02 ↔ GHS03` Confusion | 7 | **0** | 1 | 9 | **3** | **3** |
+
+### 2. Synthetic SDS / Test-Report Stress Benchmark (`test_sds`, 240 pages, 1,937 distractors)
+| Metric | `v2` (before SDS training) | **`v3` (dual-domain)** |
+| :--- | :---: | :---: |
+| **Precision / Recall / F1** | 0.444 / 0.964 / 0.608 | **0.942 / 0.979 / 0.960** |
+| `table_red_x` FPR (1,157 cells) | 4.7% (54 FP) | **0.0% (0 FP)** |
+| `adr_red_transport` FPR (60) | 1.7% (1 FP) | **0.0% (0 FP)** |
+| `edge_paging_stamp` FPR (183) | 0.0% | **0.0%** |
+| `red_official_stamp` FPR (121) | 0.0% | **0.0%** |
+| `red_medical_cross` FPR (160) | 0.0% | **0.0%** |
+| `nfpa_diamond` / `red_chart_marker` / `empty_red_diamond` / `mono_ghs` FPR | 0.0% | **0.0%** |
+| Other background FP (watermarks/red lines) | 343 FP | **17 FP** |
 
 ## Quickstart
 ```bash
 pip install -r requirements.txt
 
 # 1. Inference (single image or folder, auto SAHI tiling for tall images)
-python scripts/infer.py --weights weights/yolo11s_p2_clp_v2.pt --source path/to/images --conf 0.45 --save-vis outputs/vis
+python scripts/infer.py --weights weights/yolo11s_p2_clp_v3.pt --source path/to/images --conf 0.45 --save-vis outputs/vis
 
-# 2. Reproduce synthetic v2 dataset (provide your own background JPG folder via CLP_BG_DIRS)
+# 2. Reproduce unified dual-domain v3 dataset (real-shot + SDS reports)
 export CLP_BG_DIRS=/path/to/your/background_images
-python scripts/generate_dataset_v2.py
+python scripts/generate_dataset_v3.py
 
 # 3. Train / fine-tune on GPU (e.g. NVIDIA T4)
-python scripts/train_stage1.py --weights weights/yolo11s_p2_clp_v2.pt --data configs/clp_data_v2.yaml --epochs 40 --batch 32 --imgsz 640
+python scripts/train_stage1.py --weights weights/yolo11s_p2_clp_v3.pt --data configs/clp_data_v3.yaml --epochs 40 --batch 32 --imgsz 640
 
 # 4. Export ONNX & build NVIDIA T4 TensorRT FP16 engine
 python scripts/export_t4.py
